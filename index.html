@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda de Erick y Ana - 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --soft-gold: #C6AD7C;
+            --deep: #6B5630;
+            --night: #463820;
+            --beige: #EBE0CB;
+            --sand: #DCCBAA;
+            --cream-white: #FCF9F2;
+            --gold: #B8975A;
+            --gold-light: #EBD59F;
+            --gold-dark: #8A6B34;
+            --text-color: #43382A;
+            --white: #FFFFFF;
+
+            --font-title: 'Playfair Display', serif;
+            --font-hero: 'Cormorant Garamond', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Lora', serif;
+
+            /* TEXTURA DE PAPEL (grano + fibras), generada en CSS */
+            --grain: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+            --fiber: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.015 .4' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+            --blotch: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004' numOctaves='3' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .72 0 0 0 0 .6 0 0 0 0 .42 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+            /* FONDO DORADO/BEIGE (sustituye las fotos de portada) */
+            --cover: radial-gradient(circle at 20% 15%, rgba(235,213,159,0.55), transparent 45%), radial-gradient(circle at 85% 80%, rgba(198,173,124,0.6), transparent 50%), linear-gradient(160deg, #8A7045, #5A4727 55%, #3A2E19);
+        }
+
+        html { font-size: 112.5%; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--beige);
+            background-image: var(--grain), var(--fiber), var(--blotch);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+        body.locked { overflow: hidden; height: 100vh; }
+
+        /* ===== EFECTOS ===== */
+        .shine-text {
+            background: linear-gradient(110deg, var(--gold-dark) 0%, var(--gold) 20%, #F4E3BC 38%, var(--gold) 55%, var(--gold-dark) 75%, var(--gold) 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent; -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+            filter: drop-shadow(0 0 6px rgba(235,213,159,0.35));
+        }
+        .shine-light {
+            background: linear-gradient(110deg, #FFFFFF 0%, var(--gold-light) 25%, #FFFFFF 45%, var(--gold-light) 70%, #FFFFFF 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent; -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+            filter: drop-shadow(0 4px 18px rgba(0,0,0,0.45));
+        }
+        /* Margen interno para que el degradado no recorte las letras cursivas */
+        .shine-text, .shine-light { padding: 0.08em 0.2em; line-height: 1.3; }
+        @keyframes shimmer { 0% { background-position: 250% center; } 100% { background-position: -250% center; } }
+
+        .float-subtle { animation: floatSubtle 5s ease-in-out infinite; }
+        @keyframes floatSubtle { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+        /* Entradas */
+        .fade-in, .from-left, .from-right, .zoom-in {
+            opacity: 0; filter: blur(8px);
+            transition: opacity 1.3s cubic-bezier(0.2,0.8,0.2,1), transform 1.3s cubic-bezier(0.2,0.8,0.2,1), filter 1.3s cubic-bezier(0.2,0.8,0.2,1);
+        }
+        .fade-in { transform: translateY(45px) scale(0.96); }
+        .from-left { transform: translateX(-60px); }
+        .from-right { transform: translateX(60px); }
+        .zoom-in { transform: scale(0.8); }
+        .fade-in.visible, .from-left.visible, .from-right.visible, .zoom-in.visible { opacity: 1; transform: none; filter: blur(0); }
+
+        @keyframes photoGlow {
+            0% { box-shadow: 0 18px 38px rgba(70,56,32,0.22), 0 0 0 1px rgba(184,151,90,0.35), 0 0 12px rgba(235,213,159,0.15); }
+            100% { box-shadow: 0 22px 44px rgba(70,56,32,0.32), 0 0 0 1px rgba(184,151,90,0.6), 0 0 34px rgba(235,213,159,0.6); }
+        }
+
+        /* ===== PANTALLA DEL SOBRE Y TARJETA ===== */
+        #envelope-screen {
+            position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh;
+            background-image: var(--grain), var(--cover);
+            z-index: 9999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 1.3s cubic-bezier(0.25,1,0.5,1), visibility 1.3s ease;
+        }
+        #envelope-screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(70,56,32,0.15), rgba(38,29,15,0.6)); z-index: 1; }
+
+        .envelope-wrapper {
+            position: relative; width: 340px; height: 230px; z-index: 2; cursor: pointer; perspective: 1000px;
+            transition: transform 0.9s cubic-bezier(0.5,0,0.3,1), opacity 0.9s ease;
+            animation: envelopeFloat 4s ease-in-out infinite;
+        }
+        @keyframes envelopeFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+        .envelope-wrapper:hover { scale: 1.06; }
+        .envelope-body {
+            position: absolute; inset: 0; border-radius: 6px; overflow: hidden;
+            background-color: #C6AD7C; background-image: var(--grain), var(--fiber);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+        }
+        .envelope-front {
+            position: absolute; inset: 0; z-index: 3; pointer-events: none;
+            border-left: 170px solid #D3BD90; border-right: 170px solid #D3BD90;
+            border-bottom: 120px solid #BFA470; border-top: 110px solid transparent;
+        }
+        .envelope-flap {
+            position: absolute; top: 0; left: 0; width: 0; height: 0;
+            border-left: 170px solid transparent; border-right: 170px solid transparent; border-top: 130px solid #DDCAA0;
+            transform-origin: top; transition: transform 0.9s cubic-bezier(0.6,-0.28,0.735,0.045);
+            z-index: 4; filter: drop-shadow(0 5px 8px rgba(0,0,0,0.3));
+        }
+        .flap-mono {
+            position: absolute; top: -108px; left: -90px; width: 180px; text-align: center;
+            font-family: var(--font-hero); font-size: 2.3rem; color: var(--night); letter-spacing: 2px; font-weight: 600;
+        }
+        .seal {
+            position: absolute; top: -17px; left: 50%; transform: translateX(-50%);
+            width: 62px; height: 62px; border-radius: 50%; z-index: 5; transition: opacity 0.4s ease;
+            background: radial-gradient(circle at 35% 30%, #F0DCAA, var(--gold) 55%, #836534);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4), inset 0 0 8px rgba(255,255,255,0.35);
+            display: flex; align-items: center; justify-content: center; color: #654D26; font-size: 1.5rem;
+            animation: sealGlow 2.2s ease-in-out infinite alternate;
+        }
+        @keyframes sealGlow { 0% { box-shadow: 0 6px 16px rgba(0,0,0,0.4), 0 0 8px rgba(235,213,159,0.3); } 100% { box-shadow: 0 6px 16px rgba(0,0,0,0.4), 0 0 26px rgba(235,213,159,0.95); } }
+        .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; filter: none; }
+        .envelope-wrapper.open .seal { opacity: 0; }
+        .envelope-wrapper.gone { transform: translateY(160px) scale(0.8); opacity: 0; pointer-events: none; animation: none; }
+
+        .envelope-text {
+            position: relative; z-index: 2; color: var(--cream-white); font-family: var(--font-title);
+            font-size: 1.05rem; letter-spacing: 5px; margin-top: 50px; text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8); animation: pulseText 2s infinite;
+            transition: opacity 0.5s ease;
+        }
+        @keyframes pulseText { 0%,100% { opacity: 0.6; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+        /* Tarjeta que sale del sobre */
+        .verse-card {
+            position: absolute; z-index: 3; left: 50%; top: 50%;
+            width: min(88vw, 440px); padding: 52px 30px 42px; text-align: center; cursor: pointer;
+            background-color: #FCF9F2; background-image: var(--grain), var(--fiber), var(--blotch);
+            border-radius: 4px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px rgba(184,151,90,0.5), inset 0 0 40px rgba(184,151,90,0.12);
+            opacity: 0; pointer-events: none;
+            transform: translate(-50%, -20%) scale(0.45) rotate(-4deg);
+            transition: transform 1.3s cubic-bezier(0.2,0.9,0.2,1), opacity 0.9s ease;
+        }
+        .verse-card::before { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(184,151,90,0.7); pointer-events: none; }
+        .verse-card::after { content: ''; position: absolute; inset: 15px; border: 1px solid rgba(184,151,90,0.35); pointer-events: none; }
+        .verse-card.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -54%) scale(1) rotate(0deg); }
+        .verse-card .orn { color: var(--gold); font-size: 1.1rem; margin-bottom: 18px; }
+        .card-pre, .card-date { font-family: var(--font-hero); font-size: 1.4rem; letter-spacing: 4px; text-transform: uppercase; color: var(--deep); }
+        .card-names { font-family: var(--font-script); font-size: clamp(2.7rem, 12vw, 3.8rem); line-height: 1.5; white-space: nowrap; }
+        .verse-hint {
+            position: absolute; z-index: 4; bottom: 7vh; left: 0; right: 0; text-align: center;
+            color: var(--cream-white); font-family: var(--font-title); font-size: 1rem; letter-spacing: 5px; text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8); opacity: 0; transition: opacity 1s ease 1.4s; pointer-events: none;
+        }
+        .verse-hint.show { opacity: 1; animation: pulseText 2s infinite 2.4s; }
+
+        /* ===== AUDIO ===== */
+        #audio-btn {
+            position: fixed; bottom: 25px; right: 25px; width: 56px; height: 56px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--deep), var(--night));
+            color: var(--gold-light); border: 2px solid var(--gold); font-size: 1.2rem; cursor: pointer; z-index: 9000;
+            box-shadow: 0 6px 25px rgba(70,56,32,0.4); display: none; align-items: center; justify-content: center;
+            transition: all 0.3s cubic-bezier(0.25,0.8,0.25,1); animation: sealGlow 2.5s ease-in-out infinite alternate;
+        }
+        #audio-btn:hover { transform: scale(1.15) rotate(10deg); background: var(--soft-gold); color: var(--night); }
+
+        #sparkles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8500; }
+
+        /* ===== CONTENIDO ===== */
+        #invitation-content { visibility: hidden; opacity: 0; transition: opacity 1.6s ease; }
+
+        /* HERO */
+        .hero {
+            position: relative; min-height: 100vh; min-height: 100svh; width: 100%; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            padding: 60px 20px; color: var(--white);
+        }
+        .hero-bg { position: absolute; inset: 0; background-image: var(--grain), var(--cover); animation: kenburns 24s ease-in-out infinite alternate; }
+        @keyframes kenburns { 0% { transform: scale(1) translate(0,0); } 100% { transform: scale(1.12) translate(-1.5%, -1.5%); } }
+        .hero::after { content: ''; position: absolute; inset: 18px; z-index: 1; border: 1px solid rgba(235,213,159,0.55); box-shadow: inset 0 0 30px rgba(235,213,159,0.12); pointer-events: none; }
+        .hero-inner { position: relative; z-index: 2; }
+        .hero-pre { font-family: var(--font-hero); font-style: italic; font-size: 1.7rem; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 20px; color: var(--gold-light); text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+        .hero-title { font-family: var(--font-hero); font-weight: 300; font-size: clamp(2.6rem, 12vw, 7.5rem); line-height: 1.05; letter-spacing: clamp(2px, 1.2vw, 7px); text-transform: uppercase; }
+        .hero-title .amp { display: block; font-family: var(--font-script); font-size: clamp(3.2rem, 10vw, 6rem); text-transform: none; letter-spacing: 0; margin: 10px 0; }
+        .hero-sub { font-family: var(--font-hero); font-size: 1.7rem; letter-spacing: 6px; margin-top: 34px; text-transform: uppercase; color: var(--cream-white); text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+        .hero-date { font-family: var(--font-hero); font-size: 2.5rem; letter-spacing: 7px; margin-top: 10px; color: var(--gold-light); text-shadow: 0 2px 14px rgba(0,0,0,0.5); }
+        .scroll-hint { position: absolute; z-index: 2; bottom: 34px; left: 50%; transform: translateX(-50%); color: var(--gold-light); font-size: 1.4rem; animation: bounceDown 2s infinite; }
+        @keyframes bounceDown { 0%,100% { transform: translate(-50%,0); opacity: .6; } 50% { transform: translate(-50%,10px); opacity: 1; } }
+
+        /* TRÍPTICO */
+        .triptych-wrap { display: flex; justify-content: center; padding: 30px 10px; }
+        .invitation-container {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 1240px; width: 100%;
+            background-color: var(--cream-white); background-image: var(--grain), var(--fiber), var(--blotch);
+            box-shadow: 0 25px 60px rgba(70,56,32,0.22), inset 0 0 60px rgba(184,151,90,0.1);
+            border-radius: 4px; overflow: hidden; border: 1px solid rgba(184,151,90,0.45);
+        }
+        .column { display: flex; flex-direction: column; align-items: center; padding: 46px 22px; text-align: center; position: relative; overflow: hidden; }
+        .column::after { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(184,151,90,0.4); pointer-events: none; }
+        .column:not(:last-child) { border-right: 1px dashed rgba(184,151,90,0.6); }
+
+        h1, h2, h3 { font-family: var(--font-title); font-weight: 400; color: var(--deep); }
+
+        .divider { display: flex; align-items: center; justify-content: center; margin: 26px 0; color: var(--gold); width: 100%; }
+        .divider::before, .divider::after { content: ""; height: 2px; width: 60px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 15px; }
+        .divider i { filter: drop-shadow(0 0 5px rgba(235,213,159,0.8)); }
+
+        .btn {
+            display: inline-block; color: var(--cream-white); padding: 17px 32px; text-decoration: none; font-family: var(--font-title);
+            font-size: 1.05rem; letter-spacing: 2px; border-radius: 30px; margin-top: 15px; border: 1px solid var(--gold-light); cursor: pointer;
+            background-color: var(--deep); background-image: var(--grain), linear-gradient(135deg, var(--deep), var(--night));
+            transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); position: relative; overflow: hidden;
+            animation: btnGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes btnGlow { 0% { box-shadow: 0 8px 20px rgba(70,56,32,0.3), 0 0 8px rgba(235,213,159,0.15); } 100% { box-shadow: 0 8px 20px rgba(70,56,32,0.3), 0 0 26px rgba(235,213,159,0.7); } }
+        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.35), transparent); transform: skewX(-25deg); animation: btnShine 3.2s infinite; }
+        @keyframes btnShine { 0% { left: -100%; } 60%,100% { left: 200%; } }
+        .btn:hover { background-image: var(--grain), linear-gradient(135deg, var(--soft-gold), #B39862); transform: translateY(-5px) scale(1.03); color: var(--night); }
+
+        /* Cajas de papel */
+        .paper-box {
+            width: 100%; padding: 38px 24px; margin-top: 45px; position: relative;
+            background-color: #FFFEFA; background-image: var(--grain), var(--fiber);
+            border: 1px solid rgba(184,151,90,0.55); border-radius: 3px;
+            box-shadow: 0 12px 30px rgba(70,56,32,0.12), inset 0 0 0 6px #FFFEFA, inset 0 0 0 7px rgba(184,151,90,0.45);
+        }
+
+        .dark-block {
+            width: 100%; padding: 52px 26px; margin-top: 50px; color: var(--cream-white); border-radius: 4px; position: relative;
+            background-color: var(--deep); background-image: var(--grain), var(--fiber), linear-gradient(135deg, var(--deep), var(--night));
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3), inset 0 0 0 8px var(--deep), inset 0 0 0 9px rgba(235,213,159,0.55);
+        }
+        .dark-block h3, .dark-block p { color: var(--cream-white); }
+
+        /* Col 1 */
+        .intro-text { font-family: var(--font-title); font-size: 1.2rem; font-style: italic; letter-spacing: 2px; margin-bottom: 18px; color: var(--deep); }
+        .parents-section { margin: 20px 0; font-size: 1.1rem; line-height: 1.6; }
+        .parents-section b { font-family: var(--font-title); font-style: italic; font-size: 1.2rem; color: var(--gold-dark); display: block; margin-bottom: 8px; letter-spacing: 1px; }
+        .parents-names { font-family: var(--font-script); font-size: 2.3rem; color: var(--deep); line-height: 1.35; margin-bottom: 20px; }
+        .message-section { margin-top: 30px; }
+        .message-section h3 { font-family: var(--font-script); font-size: 4rem; margin-bottom: -5px; }
+        .message-section p { font-size: 1.2rem; line-height: 1.8; padding: 0 12px; font-style: italic; }
+        .message-section .full-names { font-family: var(--font-script); font-style: normal; font-size: 2.1rem; line-height: 1.4; color: var(--gold-dark); margin-bottom: 20px; }
+        .save-date-title { font-family: var(--font-title); font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 5px; margin-top: 45px; color: var(--gold-dark); text-transform: uppercase; }
+        .save-date-date { font-family: var(--font-title); font-size: 3.2rem; }
+
+        .calendar-wrapper { width: 100%; max-width: 360px; margin: 20px auto; font-family: var(--font-title); font-size: 1.05rem; }
+        .calendar-month { text-transform: uppercase; letter-spacing: 3px; margin-bottom: 20px; color: var(--deep); font-size: 1.2rem; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+        .calendar-header { color: var(--gold-dark); margin-bottom: 8px; font-size: 0.95rem; font-style: italic; }
+        .calendar-day { padding: 10px 0; font-family: var(--font-body); }
+        .calendar-day.highlight { position: relative; background: linear-gradient(135deg, var(--deep), var(--gold)); color: #fff; border-radius: 50%; font-weight: bold; transform: scale(1.18); animation: ringPulse 2s infinite; }
+        @keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(184,151,90,0.7), 0 5px 15px rgba(107,86,48,0.4); } 100% { box-shadow: 0 0 0 16px rgba(184,151,90,0), 0 5px 15px rgba(107,86,48,0.4); } }
+
+        #countdown-timer { margin: 40px 0; padding: 26px 0; width: 100%; display: flex; justify-content: center; gap: 10px; border-top: 1px solid rgba(184,151,90,0.5); border-bottom: 1px solid rgba(184,151,90,0.5); }
+        .cd-box { flex: 1; min-width: 0; max-width: 82px; padding: 14px 2px; background-color: #FFFEFA; background-image: var(--grain), var(--fiber); border: 1px solid rgba(184,151,90,0.6); border-radius: 3px; animation: photoGlow 3s ease-in-out infinite alternate; }
+        .cd-box b { display: block; font-family: var(--font-hero); font-size: 2.4rem; font-weight: 600; line-height: 1; }
+        .cd-box small { font-family: var(--font-title); font-size: 0.75rem; letter-spacing: 3px; color: var(--deep); }
+
+        /* Col 2 */
+        .section-title { font-size: 2.8rem; margin-bottom: 5px; }
+        .venue-name { font-family: var(--font-script); font-size: 3.2rem; line-height: 1.3; margin-bottom: 12px; }
+        .venue-time { font-family: var(--font-title); font-size: 1.25rem; color: var(--deep); letter-spacing: 2px; margin-bottom: 10px; }
+        .map-container { width: 100%; padding: 10px; margin: 20px 0; background-color: #FFFEFA; background-image: var(--grain); border: 1px solid rgba(184,151,90,0.5); border-radius: 3px; box-shadow: 0 15px 30px rgba(70,56,32,0.18); }
+        .map-container iframe { display: block; }
+
+        /* Itinerario */
+        .itinerary-list { text-align: left; width: 100%; max-width: 340px; margin: 20px auto; font-family: var(--font-title); font-size: 1.2rem; line-height: 2.1; color: var(--deep); }
+        .itinerary-list div { border-bottom: 1px solid rgba(184,151,90,0.35); padding-bottom: 8px; margin-bottom: 12px; display: flex; align-items: center; opacity: 0; transform: translateX(-30px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2,0.8,0.2,1); }
+        .itinerary-list.visible div { opacity: 1; transform: none; }
+        .itinerary-list.visible div:nth-child(2) { transition-delay: .15s; } .itinerary-list.visible div:nth-child(3) { transition-delay: .3s; }
+        .itinerary-list.visible div:nth-child(4) { transition-delay: .45s; } .itinerary-list.visible div:nth-child(5) { transition-delay: .6s; }
+        .itinerary-list i { color: var(--gold); font-size: 1.3rem; width: 35px; text-align: center; margin-right: 10px; flex-shrink: 0; filter: drop-shadow(0 0 5px rgba(235,213,159,0.8)); }
+        .itinerary-list span { font-family: var(--font-body); font-style: italic; display: inline-block; width: 90px; flex-shrink: 0; font-size: 1.05rem; }
+
+        /* Col 3 */
+        .dress-code-title { font-family: var(--font-title); font-size: 1.15rem; letter-spacing: 3px; margin-bottom: 10px; text-transform: uppercase; }
+        .gift-title { font-family: var(--font-script); font-size: 3.9rem; line-height: 1.1; }
+        .gift-text { font-size: 1.15rem; line-height: 1.8; font-style: italic; margin-top: 10px; }
+        .gift-icon { font-size: 2.8rem; color: var(--gold); margin-top: 22px; }
+
+        .paper-panel { width: 100%; padding: 40px 25px; margin-top: 20px; background-color: #FFFEFA; background-image: var(--grain), var(--fiber); border: 1px solid rgba(184,151,90,0.5); border-radius: 3px; box-shadow: 0 15px 35px rgba(70,56,32,0.12), inset 0 0 0 6px #FFFEFA, inset 0 0 0 7px rgba(184,151,90,0.4); }
+        .form-group { margin-bottom: 26px; text-align: left; width: 100%; }
+        .form-group label { display: block; font-family: var(--font-title); font-size: 1.2rem; color: var(--deep); margin-bottom: 5px; font-style: italic; }
+        .form-group input[type="text"], .form-group select { width: 100%; padding: 10px 5px; background: transparent; border: none; border-bottom: 1px solid rgba(107,86,48,0.5); border-radius: 0; font-family: var(--font-body); font-size: 1.2rem; color: var(--text-color); outline: none; transition: all 0.3s; }
+        .form-group input[type="text"]:focus, .form-group select:focus { border-color: var(--gold); background: rgba(235,213,159,0.2); box-shadow: 0 4px 12px -6px rgba(184,151,90,0.9); }
+        .form-group select { cursor: pointer; color: var(--deep); font-style: italic; }
+
+        @media (max-width: 992px) {
+            .invitation-container { grid-template-columns: 1fr; }
+            .column:not(:last-child) { border-right: none; border-bottom: 1px dashed rgba(184,151,90,0.5); }
+        }
+        @media (max-width: 600px) {
+            html { font-size: 106.25%; }
+            .triptych-wrap { padding: 12px 6px; }
+            .column { padding: 40px 14px; }
+            .column::after { inset: 6px; }
+            .paper-box { padding: 30px 16px; }
+            .paper-panel { padding: 32px 18px; }
+            .dark-block { padding: 42px 18px; }
+            .map-container { padding: 6px; }
+            .map-container iframe { height: 250px; }
+            .itinerary-list { font-size: 1.1rem; }
+            .itinerary-list span { width: 80px; font-size: 1rem; }
+            .itinerary-list i { width: 28px; margin-right: 6px; }
+            .section-title { font-size: clamp(1.9rem, 8vw, 2.8rem); }
+            .venue-name { font-size: clamp(1.8rem, 8.4vw, 2.8rem); }
+            .gift-title { font-size: clamp(2.6rem, 11vw, 3.9rem); }
+            .save-date-date { font-size: clamp(1.9rem, 8.5vw, 3.2rem); }
+            .hero-pre { font-size: 1.3rem; letter-spacing: 4px; }
+            .hero-sub { font-size: 1.3rem; letter-spacing: 4px; }
+            .hero-date { font-size: clamp(1.6rem, 7vw, 2.5rem); letter-spacing: clamp(2px, 1.5vw, 7px); }
+            .verse-card { padding: 46px 22px 36px; }
+            .cd-box { padding: 12px 1px; }
+            .cd-box b { font-size: 2.1rem; }
+            #countdown-timer { gap: 7px; }
+            .btn { padding: 15px 22px; font-size: 0.95rem; letter-spacing: 1px; }
+            #audio-btn { bottom: 16px; right: 16px; width: 50px; height: 50px; }
+        }
+        @media (max-width: 380px) {
+            .envelope-wrapper { scale: .85; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body class="locked">
+
+    <audio id="bg-audio" loop>
+        <source src="assets/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="sparkles"></canvas>
+
+    <!-- SOBRE + TARJETA -->
+    <div id="envelope-screen">
+        <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+            <div class="envelope-front"></div>
+            <div class="envelope-flap">
+                <div class="flap-mono">E&amp;A</div>
+                <div class="seal"><i class="fa-solid fa-leaf"></i></div>
+            </div>
+            <div class="envelope-body"></div>
+        </div>
+        <div class="envelope-text" id="envelope-text">Toca para abrir</div>
+
+        <div class="verse-card" id="verse-card" onclick="openInvitation()">
+            <div class="orn"><i class="fa-solid fa-leaf"></i> &nbsp;<i class="fa-solid fa-heart"></i>&nbsp; <i class="fa-solid fa-leaf fa-flip-horizontal"></i></div>
+            <p class="card-pre">Nuestra boda</p>
+            <p class="card-names shine-text">Erick &amp; Ana</p>
+            <p class="card-date">23 · 01 · 2027</p>
+        </div>
+        <div class="verse-hint" id="verse-hint">Toca la tarjeta para continuar</div>
+    </div>
+
+    <button id="audio-btn" onclick="toggleAudio()" aria-label="Música">
+        <i class="fa-solid fa-music" id="audio-icon"></i>
+    </button>
+
+    <div id="invitation-content">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-inner">
+                <p class="hero-pre fade-in">Nuestra boda</p>
+                <h1 class="hero-title fade-in shine-light">Erick<span class="amp">&amp;</span>Ana</h1>
+                <p class="hero-sub fade-in">Sábado</p>
+                <p class="hero-date fade-in">23 · 01 · 2027</p>
+            </div>
+            <div class="scroll-hint"><i class="fa-solid fa-chevron-down"></i></div>
+        </section>
+
+        <div class="triptych-wrap">
+            <div class="invitation-container">
+
+                <!-- ================= COLUMNA 1 ================= -->
+                <div class="column">
+                    <p class="intro-text fade-in">Juntos con nuestras familias</p>
+                    <div class="divider fade-in"><i class="fa-solid fa-heart float-subtle" style="font-size:0.9rem;"></i></div>
+
+                    <div class="parents-section">
+                        <div class="from-left" style="margin-bottom: 25px;">
+                            <b>Mamá de la Novia</b>
+                            <div class="parents-names">Virginia Gómez Gómez</div>
+                        </div>
+                        <div class="from-right" style="margin-bottom: 25px;">
+                            <b>Mamá del Novio</b>
+                            <div class="parents-names">Alejandrina Tovilla Arias</div>
+                        </div>
+                    </div>
+
+                    <div class="message-section fade-in">
+                        <h3 class="shine-text">Nos casamos</h3>
+                        <div class="divider"><i class="fa-solid fa-heart" style="font-size:0.9rem;"></i></div>
+                        <p class="full-names">Erick Alejandro Peña Tovilla<br>&amp;<br>Ana Alejandra Gómez Gómez</p>
+                        <p>Porque juntos somos mejores, hemos decidido caminar juntos de la mano. Queremos que sean parte de este día único en nuestras vidas.</p>
+                    </div>
+
+                    <div class="save-date fade-in">
+                        <p class="save-date-title">Reserva la fecha</p>
+                        <div class="save-date-date shine-text">23 &bull; 01 &bull; 2027</div>
+                        <p class="save-date-title" style="margin-top:5px;">Sábado</p>
+                    </div>
+
+                    <div class="calendar-wrapper fade-in">
+                        <div class="calendar-month">Enero 2027</div>
+                        <div class="calendar-grid calendar-header">
+                            <div>DOM</div><div>LUN</div><div>MAR</div><div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div>
+                        </div>
+                        <div class="calendar-grid">
+                            <div></div><div></div><div></div><div></div><div></div>
+                            <div class="calendar-day">1</div><div class="calendar-day">2</div>
+                            <div class="calendar-day">3</div><div class="calendar-day">4</div><div class="calendar-day">5</div><div class="calendar-day">6</div><div class="calendar-day">7</div><div class="calendar-day">8</div><div class="calendar-day">9</div>
+                            <div class="calendar-day">10</div><div class="calendar-day">11</div><div class="calendar-day">12</div><div class="calendar-day">13</div><div class="calendar-day">14</div><div class="calendar-day">15</div><div class="calendar-day">16</div>
+                            <div class="calendar-day">17</div><div class="calendar-day">18</div><div class="calendar-day">19</div><div class="calendar-day">20</div><div class="calendar-day">21</div><div class="calendar-day">22</div><div class="calendar-day highlight">23</div>
+                            <div class="calendar-day">24</div><div class="calendar-day">25</div><div class="calendar-day">26</div><div class="calendar-day">27</div><div class="calendar-day">28</div><div class="calendar-day">29</div><div class="calendar-day">30</div>
+                            <div class="calendar-day">31</div>
+                        </div>
+                    </div>
+
+                    <div id="countdown-timer" class="fade-in">
+                        <div class="cd-box"><b class="shine-text" id="dias">00</b><small>DÍAS</small></div>
+                        <div class="cd-box"><b class="shine-text" id="horas">00</b><small>HRS</small></div>
+                        <div class="cd-box"><b class="shine-text" id="minutos">00</b><small>MIN</small></div>
+                        <div class="cd-box"><b class="shine-text" id="segundos">00</b><small>SEG</small></div>
+                    </div>
+
+                    <button onclick="downloadICS()" class="btn fade-in"><i class="fa-regular fa-calendar-plus" style="margin-right:6px;"></i> AGREGAR AL CALENDARIO</button>
+                </div>
+
+                <!-- ================= COLUMNA 2 ================= -->
+                <div class="column">
+
+                    <h2 class="section-title fade-in shine-text" style="margin-top: 20px;">CEREMONIA<br>Y RECEPCIÓN</h2>
+                    <div class="divider fade-in"><i class="fa-solid fa-champagne-glasses float-subtle" style="font-size:1rem;"></i></div>
+                    <div class="venue-name fade-in shine-text">Luxury Garden &amp; Quinta<br>San Judas Tadeo</div>
+                    <p class="venue-time fade-in">Recepción · 4:30 PM</p>
+                    <p class="venue-time fade-in">Ceremonia civil · 5:30 PM</p>
+
+                    <div class="map-container zoom-in">
+                        <iframe src="https://maps.google.com/maps?q=16.729300,-93.059998&z=17&output=embed" title="Mapa del lugar" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    </div>
+                    <a href="https://maps.google.com/?q=16.729300,-93.059998" target="_blank" rel="noopener" class="btn fade-in" style="margin-bottom: 50px;"><i class="fa-solid fa-map-location-dot" style="margin-right:6px;"></i> ABRIR EN GOOGLE MAPS</a>
+
+                    <h2 class="section-title fade-in shine-text" style="margin-top: 20px;">ITINERARIO</h2>
+                    <div class="divider fade-in"><i class="fa-regular fa-clock float-subtle" style="font-size:0.9rem;"></i></div>
+                    <div class="itinerary-list fade-in">
+                        <div><i class="fa-solid fa-champagne-glasses"></i> <span>4:30 PM</span> Recepción</div>
+                        <div><i class="fa-solid fa-file-signature"></i> <span>5:30 PM</span> Ceremonia civil</div>
+                        <div><i class="fa-solid fa-bell-concierge"></i> <span>6:00 PM</span> Primer tiempo</div>
+                        <div><i class="fa-solid fa-heart"></i> <span>6:30 PM</span> Vals y brindis</div>
+                        <div><i class="fa-solid fa-utensils"></i> <span>7:00 PM</span> Cena</div>
+                    </div>
+                </div>
+
+                <!-- ================= COLUMNA 3 ================= -->
+                <div class="column">
+
+                    <div class="dark-block fade-in" style="margin-top: 20px;">
+                        <p class="dress-code-title shine-light">CÓDIGO DE VESTIMENTA</p>
+                        <div class="divider"><i class="fa-solid fa-user-tie float-subtle" style="font-size:0.9rem; color: var(--gold-light);"></i></div>
+                        <p class="shine-light" style="font-family: var(--font-title); font-size: 3.4rem;">Formal</p>
+                    </div>
+
+                    <!-- LLUVIA DE SOBRES -->
+                    <div class="paper-box fade-in">
+                        <h2 class="gift-title shine-text">Lluvia<br>de Sobres</h2>
+                        <div class="gift-icon float-subtle"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <p class="gift-text">Su presencia es nuestro mejor regalo. Si desean tener un detalle con nosotros, tendremos lluvia de sobres el día del evento.</p>
+                    </div>
+
+                    <!-- RSVP -->
+                    <div class="fade-in" style="width: 100%; margin-top: 60px;">
+                        <h2 class="shine-text" style="font-size: clamp(2.2rem, 9vw, 3.2rem);">ASISTENCIA</h2>
+                        <div class="divider"><i class="fa-regular fa-calendar-check float-subtle" style="font-size:0.9rem;"></i></div>
+                        <div class="paper-panel">
+                            <p style="font-family: var(--font-title); font-size: 1.2rem; margin-bottom: 25px; color: var(--deep);">Favor de confirmar antes del:<br><b class="shine-text" style="font-size: 1.8rem; font-family: var(--font-body); display: inline-block; margin-top: 5px;">03/01/2027</b></p>
+                            <form id="rsvpForm" onsubmit="return false;">
+                                <div class="form-group"><label for="rsvpNombre">Nombre(s):</label><input type="text" id="rsvpNombre" placeholder="Ej. Juan"></div>
+                                <div class="form-group"><label for="rsvpApellido">Apellido(s):</label><input type="text" id="rsvpApellido" placeholder="Ej. Pérez"></div>
+                                <div class="form-group">
+                                    <label for="rsvpAsistencia">¿Asistirás?:</label>
+                                    <select id="rsvpAsistencia">
+                                        <option value="">Selecciona una opción</option>
+                                        <option value="¡Sí, ahí estaré!">¡Sí, ahí estaré!</option>
+                                        <option value="Lamentablemente no podré asistir">Lamentablemente no podré asistir</option>
+                                    </select>
+                                </div>
+                                <button type="button" onclick="sendRSVP()" class="btn" style="width: 100%; font-size: 1.15rem; padding: 18px; margin-top: 15px;">
+                                    <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem; margin-right: 6px; vertical-align: middle;"></i> CONFIRMAR ASISTENCIA
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Gracias -->
+                    <div class="dark-block fade-in" style="margin-top: 70px;">
+                        <h3 class="shine-light" style="font-family: var(--font-script); font-size: clamp(3.6rem, 17vw, 5.2rem); margin-bottom: 15px;">¡Gracias!</h3>
+                        <p style="font-family: var(--font-title); font-style: italic; font-size: 1.4rem; line-height: 1.6;">No podemos esperar para celebrar este gran día con ustedes.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. SOBRE → TARJETA → INVITACIÓN ---
+        const audio = document.getElementById('bg-audio');
+        const audioIcon = document.getElementById('audio-icon');
+        const audioBtn = document.getElementById('audio-btn');
+        let step = 0;
+
+        function openEnvelope() {
+            if (step !== 0) return;
+            step = 1;
+            const env = document.getElementById('envelope');
+            env.classList.add('open');
+            document.getElementById('envelope-text').style.opacity = '0';
+
+            audio.play().then(() => {
+                audioIcon.classList.remove('fa-music'); audioIcon.classList.add('fa-pause');
+            }).catch(e => console.log("Auto-play prevenido", e));
+
+            startSparkles();
+
+            setTimeout(() => env.classList.add('gone'), 1000);
+            setTimeout(() => {
+                document.getElementById('verse-card').classList.add('show');
+                document.getElementById('verse-hint').classList.add('show');
+                step = 2;
+            }, 1300);
+        }
+
+        function openInvitation() {
+            if (step !== 2) return;
+            step = 3;
+            const screen = document.getElementById('envelope-screen');
+            const content = document.getElementById('invitation-content');
+            document.getElementById('verse-card').style.transform = 'translate(-50%, -70%) scale(1.08)';
+            document.getElementById('verse-card').style.opacity = '0';
+            document.getElementById('verse-hint').style.opacity = '0';
+            setTimeout(() => {
+                screen.style.opacity = '0';
+                content.style.visibility = 'visible';
+                content.style.opacity = '1';
+                document.body.classList.remove('locked');
+                window.scrollTo(0, 0);
+                audioBtn.style.display = 'flex';
+                setTimeout(() => { screen.style.display = 'none'; }, 1300);
+            }, 600);
+        }
+
+        function toggleAudio() {
+            if (audio.paused) { audio.play(); audioIcon.classList.remove('fa-music'); audioIcon.classList.add('fa-pause'); }
+            else { audio.pause(); audioIcon.classList.remove('fa-pause'); audioIcon.classList.add('fa-music'); }
+        }
+
+        // --- 2. WHATSAPP ---
+        const telefonoWhatsApp = "529661096912";
+
+        // --- 3. ANIMACIONES AL HACER SCROLL + CUENTA ATRÁS ---
+        document.addEventListener("DOMContentLoaded", function () {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.fade-in, .from-left, .from-right, .zoom-in').forEach(el => observer.observe(el));
+
+            const countDownDate = new Date("2027-01-23T16:30:00-06:00").getTime();
+            let timer;
+            function updateCountdown() {
+                const distance = countDownDate - Date.now();
+                if (distance < 0) {
+                    clearInterval(timer);
+                    document.getElementById("countdown-timer").innerHTML = "<span class='shine-text' style='font-family: var(--font-title); font-size: 1.8rem; font-weight: 700;'>¡HOY ES EL GRAN DÍA!</span>";
+                    return;
+                }
+                const d = Math.floor(distance / 86400000);
+                const h = Math.floor((distance % 86400000) / 3600000);
+                const m = Math.floor((distance % 3600000) / 60000);
+                document.getElementById("dias").textContent = String(d).padStart(2, "0");
+                document.getElementById("horas").textContent = String(h).padStart(2, "0");
+                document.getElementById("minutos").textContent = String(m).padStart(2, "0");
+                const s = Math.floor((distance % 60000) / 1000);
+                document.getElementById("segundos").textContent = String(s).padStart(2, "0");
+            }
+            timer = setInterval(updateCountdown, 1000);
+            updateCountdown();
+        });
+
+        // --- 4. POLVO DORADO (brillos) ---
+        let sparklesOn = false;
+        function startSparkles() {
+            if (sparklesOn) return; sparklesOn = true;
+            const c = document.getElementById('sparkles'), ctx = c.getContext('2d');
+            let W, H;
+            const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+            resize(); addEventListener('resize', resize);
+            const N = innerWidth < 600 ? 28 : 55;
+            const ps = Array.from({ length: N }, () => ({
+                x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + 0.6,
+                vy: -(Math.random() * 0.35 + 0.1), vx: (Math.random() - 0.5) * 0.25,
+                t: Math.random() * Math.PI * 2, s: Math.random() * 0.03 + 0.012
+            }));
+            (function loop() {
+                ctx.clearRect(0, 0, W, H);
+                for (const p of ps) {
+                    p.x += p.vx; p.y += p.vy; p.t += p.s;
+                    if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+                    const a = (Math.sin(p.t) + 1) / 2 * 0.8 + 0.1;
+                    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+                    g.addColorStop(0, `rgba(255,236,185,${a})`);
+                    g.addColorStop(0.4, `rgba(235,213,159,${a * 0.5})`);
+                    g.addColorStop(1, 'rgba(235,213,159,0)');
+                    ctx.fillStyle = g;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 7); ctx.fill();
+                }
+                requestAnimationFrame(loop);
+            })();
+        }
+
+        // --- 5. RSVP ---
+        function sendRSVP() {
+            const nombre = document.getElementById('rsvpNombre').value.trim();
+            const apellido = document.getElementById('rsvpApellido').value.trim();
+            const asistencia = document.getElementById('rsvpAsistencia').value;
+            if (!nombre || !apellido || !asistencia) {
+                alert("Por favor, completa tu nombre, apellido y estado de asistencia.");
+                return;
+            }
+            const mensaje = `Hola, soy *${nombre} ${apellido}*.\n\nQuiero confirmar mi respuesta a la boda de Erick y Ana:\n*${asistencia}*`;
+            window.open(`https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+
+        // --- 6. DESCARGAR ICS (horario en UTC: 4:30 PM a 11:00 PM, centro de México) ---
+        function downloadICS() {
+            const calData = [
+                'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invytia//Boda Erick y Ana//ES',
+                'BEGIN:VEVENT', 'UID:boda-erick-ana-20270123@invytia', 'DTSTAMP:20261221T000000Z',
+                'DTSTART:20270123T223000Z', 'DTEND:20270124T050000Z',
+                'SUMMARY:Boda de Erick y Ana',
+                'LOCATION:Luxury Garden & Quinta San Judas Tadeo',
+                'DESCRIPTION:¡Acompáñanos a celebrar nuestra boda! https://maps.google.com/?q=16.729300\\,-93.059998',
+                'END:VEVENT', 'END:VCALENDAR'
+            ].join('\r\n');
+            const blob = new Blob([calData], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'Boda_Erick_y_Ana.ics';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
