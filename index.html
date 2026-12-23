@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -26,7 +26,7 @@
 
             --font-title: 'Playfair Display', serif;
             --font-hero: 'Cormorant Garamond', serif;
-            --font-script: 'Pinyon Script', cursive;
+            --font-script: 'Cormorant Garamond', serif;
             --font-body: 'Lora', serif;
 
             /* TEXTURA DE PAPEL (grano + fibras), generada en CSS */
@@ -181,7 +181,6 @@
         }
         #audio-btn:hover { transform: scale(1.15) rotate(10deg); background: var(--soft-gold); color: var(--night); }
 
-        #sparkles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8500; }
 
         /* ===== CONTENIDO ===== */
         #invitation-content { visibility: hidden; opacity: 0; transition: opacity 1.6s ease; }
@@ -230,7 +229,7 @@
             animation: btnGlow 3s ease-in-out infinite alternate;
         }
         @keyframes btnGlow { 0% { box-shadow: 0 8px 20px rgba(84,72,56,0.3), 0 0 8px rgba(230,220,200,0.15); } 100% { box-shadow: 0 8px 20px rgba(84,72,56,0.3), 0 0 26px rgba(230,220,200,0.7); } }
-        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.35), transparent); transform: skewX(-25deg); animation: btnShine 3.2s infinite; }
+        .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(201,168,104,0.4), transparent); transform: skewX(-25deg); animation: btnShine 3.2s infinite; }
         @keyframes btnShine { 0% { left: -100%; } 60%,100% { left: 200%; } }
         .btn:hover { background-image: var(--grain), linear-gradient(135deg, var(--soft-gold), #B39862); transform: translateY(-5px) scale(1.03); color: var(--night); }
 
@@ -305,9 +304,8 @@
 
 
         /* ===== ESTILO MARFIL (según la referencia) ===== */
-        .ini { font-family: var(--font-hero); font-style: normal; font-weight: 500; font-size: 0.74em; margin-right: 0.03em; }
-        .shine-text { background: none; color: var(--night); -webkit-text-fill-color: currentColor; animation: none; filter: none; }
-        .shine-light { background: none; color: var(--white); -webkit-text-fill-color: currentColor; animation: none; filter: none; text-shadow: 0 3px 18px rgba(0,0,0,0.45); }
+        .shine-text { background-image: linear-gradient(110deg, #2E2A25 0%, #3A342B 36%, #A8854A 46%, #E9D3A0 50%, #A8854A 54%, #3A342B 64%, #2E2A25 100%); background-size: 250% auto; filter: none; animation: shimmer 5s linear infinite; }
+        .shine-light { background-image: linear-gradient(110deg, #FFFFFF 0%, #FFFFFF 38%, #EBD59F 50%, #FFFFFF 62%, #FFFFFF 100%); background-size: 250% auto; text-shadow: none; filter: drop-shadow(0 3px 14px rgba(0,0,0,0.55)); animation: shimmer 5s linear infinite; }
         #envelope-screen::before { background: radial-gradient(circle at center, transparent 40%, rgba(120,104,80,0.18)); }
         .envelope-body { box-shadow: 0 25px 55px rgba(84,72,56,0.3); }
         .flap-mono { color: var(--night); }
@@ -317,16 +315,15 @@
         .card-names { white-space: normal; line-height: 1.3; }
 
         .hero-bg { background-image: linear-gradient(rgba(30,24,18,0.3), rgba(30,24,18,0.25) 50%, rgba(30,24,18,0.55)), url("assets/1.jpg"), var(--cover); background-size: cover; background-position: center; }
-        .hero-title .ini { font-family: inherit; font-weight: 400; font-size: 1.15em; margin: 0; }
         .hero-title .amp { font-weight: 400; }
         .hero-pre, .hero-date, .scroll-hint { color: var(--white); }
 
-        .btn { background-color: #FFFFFF; background-image: none; color: var(--night); border-color: rgba(168,149,120,0.5); animation: none; box-shadow: 0 6px 16px rgba(84,72,56,0.18); text-align: center; }
+        .btn { background-color: #FFFFFF; background-image: none; color: var(--night); border-color: rgba(168,149,120,0.5); animation: btnGlow 2.5s ease-in-out infinite alternate; text-align: center; }
         .btn:hover { background-image: none; background-color: var(--sand); }
         #audio-btn { background: #FFFFFF; color: var(--deep); }
 
         .dark-block { background-color: var(--sand); background-image: var(--grain), var(--fiber); color: var(--night); border-radius: 160px 160px 8px 8px; box-shadow: 0 14px 34px rgba(84,72,56,0.2); padding: 70px 26px; }
-        .dark-block p.shine-light { color: var(--night); text-shadow: none; }
+        .dark-block p.shine-light { background-image: linear-gradient(110deg, #2E2A25 36%, #B8975A 50%, #2E2A25 64%); filter: none; }
         .dark-block .divider i { color: var(--deep) !important; }
 
         .calendar-day.highlight { background: var(--deep); }
@@ -334,13 +331,49 @@
 
         .polaroid { position: relative; width: 100%; max-width: 320px; margin: 48px auto 0; padding: 12px 12px 46px; background: #FFFFFF; box-shadow: 0 16px 34px rgba(84,72,56,0.25); }
         .polaroid img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--sand); }
-        .polaroid.fade-in.visible { transform: rotate(var(--tilt)); }
+        
         .wax { position: absolute; z-index: 1; top: -26px; left: 50%; margin-left: -29px; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #7D6B4E; background: radial-gradient(circle at 35% 30%, #F3ECDD, #C9B898 60%, #9A8767); box-shadow: 0 4px 10px rgba(0,0,0,0.28), inset 0 0 0 5px rgba(255,255,255,0.25); }
 
         .closing { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; justify-content: center; text-align: center; padding: 60px 24px 110px; background-image: linear-gradient(transparent 40%, rgba(30,24,18,0.7)), url("assets/1.jpg"), var(--cover); background-size: cover; background-position: center; }
         .closing-inner { color: var(--white); max-width: 520px; text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
         .closing h3 { color: var(--white); font-family: var(--font-script); font-size: clamp(3.8rem, 18vw, 5.6rem); line-height: 1.2; }
         .closing p { font-family: var(--font-title); font-style: italic; font-size: 1.3rem; line-height: 1.6; }
+
+
+        /* ===== Nombres en una sola fuente ===== */
+        .card-names, .parents-names, .message-section .full-names, .venue-name, .flap-mono { font-weight: 500; }
+        .card-names { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+        .parents-names { font-size: 1.9rem; }
+        .message-section .full-names { font-size: 1.85rem; }
+        .message-section h3 { font-size: 3.2rem; margin-bottom: 0; }
+        .venue-name { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+        .gift-title { font-size: clamp(2.5rem, 10vw, 3.2rem); }
+
+        /* ===== Texto del hero más abajo ===== */
+        .hero { align-items: flex-end; padding-bottom: 105px; }
+
+        /* Las entradas las controla el script */
+        .fade-in, .from-left, .from-right, .zoom-in, .itinerary-list div { opacity: 1; transform: none; filter: none; transition: none; }
+        .btn.fade-in { transition: translate .3s, background-color .3s; }
+        .polaroid, .polaroid.fade-in { transform: rotate(var(--tilt)); }
+        .pre-anim { opacity: 0 !important; }
+
+
+        /* ===== Fondo con fondo.jpg y sin destellos ===== */
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: url("assets/fondo.jpg") center / cover no-repeat, var(--beige); }
+        #envelope-screen { background: url("assets/fondo.jpg") center / cover no-repeat, var(--beige); }
+        #envelope-screen::before { display: none; }
+        .invitation-container { background: transparent; box-shadow: none; border-color: transparent; }
+        body::before { pointer-events: none; }
+        html { background: var(--beige); }
+        body { background: transparent; }
+        .shine-text, .shine-light { animation: none; }
+        .shine-text { background: none; color: var(--night); -webkit-text-fill-color: currentColor; }
+        .shine-light { background: none; color: var(--white); -webkit-text-fill-color: currentColor; filter: none; text-shadow: 0 3px 16px rgba(0,0,0,0.5); }
+        .dark-block p.shine-light { background: none; color: var(--night); text-shadow: none; }
+        .btn, .btn:hover, .seal, .cd-box, #audio-btn, .calendar-day.highlight, .itinerary-list i, .divider i { animation: none; filter: none; }
+        .btn, #audio-btn, .seal, .cd-box { box-shadow: 0 6px 16px rgba(84,72,56,0.18); }
+        .btn::before { display: none; }
 
         @media (max-width: 992px) {
             .invitation-container { grid-template-columns: 1fr; }
@@ -360,8 +393,6 @@
             .itinerary-list span { width: 80px; font-size: 1rem; }
             .itinerary-list i { width: 28px; margin-right: 6px; }
             .section-title { font-size: clamp(1.9rem, 8vw, 2.8rem); }
-            .venue-name { font-size: clamp(1.8rem, 8.4vw, 2.8rem); }
-            .gift-title { font-size: clamp(2.6rem, 11vw, 3.9rem); }
             .save-date-date { font-size: clamp(1.9rem, 8.5vw, 3.2rem); }
             .hero-pre { font-size: 1.3rem; letter-spacing: 4px; }
             .hero-sub { font-size: 1.3rem; letter-spacing: 4px; }
@@ -387,8 +418,6 @@
         <source src="assets/song.mp3" type="audio/mpeg">
     </audio>
 
-    <canvas id="sparkles"></canvas>
-
     <!-- SOBRE + TARJETA -->
     <div id="envelope-screen">
         <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
@@ -404,7 +433,7 @@
         <div class="verse-card" id="verse-card" onclick="openInvitation()">
             <div class="orn"><i class="fa-solid fa-leaf"></i> &nbsp;<i class="fa-solid fa-heart"></i>&nbsp; <i class="fa-solid fa-leaf fa-flip-horizontal"></i></div>
             <p class="card-pre">Nuestra boda</p>
-            <p class="card-names shine-text"><span class="ini">E</span>rick &amp; <span class="ini">A</span>lejandra</p>
+            <p class="card-names shine-text">Erick &amp; Alejandra</p>
             <p class="card-date">23 · 01 · 2027</p>
         </div>
         <div class="verse-hint" id="verse-hint">Toca la tarjeta para continuar</div>
@@ -421,7 +450,7 @@
             <div class="hero-bg"></div>
             <div class="hero-inner">
                 <p class="hero-pre fade-in">Nuestra boda</p>
-                <h1 class="hero-title fade-in shine-light"><span class="ini">E</span>rick<span class="amp">&amp;</span><span class="ini">A</span>lejandra</h1>
+                <h1 class="hero-title fade-in shine-light">Erick<span class="amp">&amp;</span>Alejandra</h1>
                 <p class="hero-sub fade-in">Sábado</p>
                 <p class="hero-date fade-in">23 · 01 · 2027</p>
             </div>
@@ -439,18 +468,18 @@
                     <div class="parents-section">
                         <div class="from-left" style="margin-bottom: 25px;">
                             <b>Mamá de la Novia</b>
-                            <div class="parents-names"><span class="ini">V</span>irginia <span class="ini">G</span>ómez <span class="ini">G</span>ómez</div>
+                            <div class="parents-names shine-text">Virginia Gómez Gómez</div>
                         </div>
                         <div class="from-right" style="margin-bottom: 25px;">
                             <b>Mamá del Novio</b>
-                            <div class="parents-names"><span class="ini">A</span>lejandrina <span class="ini">T</span>ovilla <span class="ini">A</span>rias</div>
+                            <div class="parents-names shine-text">Alejandrina Tovilla Arias</div>
                         </div>
                     </div>
 
                     <div class="message-section fade-in">
                         <h3 class="shine-text">Nos casamos</h3>
                         <div class="divider"><i class="fa-solid fa-heart" style="font-size:0.9rem;"></i></div>
-                        <p class="full-names"><span class="ini">E</span>rick <span class="ini">A</span>lejandro<br><span class="ini">P</span>eña <span class="ini">T</span>ovilla<br>&amp;<br><span class="ini">A</span>lejandra<br><span class="ini">G</span>ómez <span class="ini">G</span>ómez</p>
+                        <p class="full-names">Erick Alejandro<br>Peña Tovilla<br>&amp;<br>Alejandra<br>Gómez Gómez</p>
                         <p>Porque juntos somos mejores, hemos decidido caminar juntos de la mano. Queremos que sean parte de este día único en nuestras vidas.</p>
                     </div>
 
@@ -587,13 +616,11 @@
             step = 1;
             const env = document.getElementById('envelope');
             env.classList.add('open');
-            document.getElementById('envelope-text').style.opacity = '0';
+            const hint = document.getElementById('envelope-text'); hint.style.animation = 'none'; hint.style.opacity = '0';
 
             audio.play().then(() => {
                 audioIcon.classList.remove('fa-music'); audioIcon.classList.add('fa-pause');
             }).catch(e => console.log("Auto-play prevenido", e));
-
-            startSparkles();
 
             setTimeout(() => env.classList.add('gone'), 1000);
             setTimeout(() => {
@@ -615,6 +642,7 @@
                 screen.style.opacity = '0';
                 content.style.visibility = 'visible';
                 content.style.opacity = '1';
+                playAnimations();
                 document.body.classList.remove('locked');
                 window.scrollTo(0, 0);
                 audioBtn.style.display = 'flex';
@@ -627,16 +655,58 @@
             else { audio.pause(); audioIcon.classList.remove('fa-pause'); audioIcon.classList.add('fa-music'); }
         }
 
+        // --- ANIMACIONES DE ENTRADA ---
+        const HERO = '.hero-pre, .hero-title, .hero-sub, .hero-date, .scroll-hint';
+        const REVEAL = [
+            '.intro-text', '.divider', '.parents-section b', '.parents-names',
+            '.message-section h3', '.message-section p', '.polaroid',
+            '.save-date > *', '.calendar-month', '.calendar-grid > div', '.cd-box', '.btn',
+            '.section-title', '.venue-name', '.venue-time', '.map-container', '.itinerary-list > div',
+            '.dark-block', '.dark-block p', '.paper-box', '.gift-title', '.gift-icon', '.gift-text',
+            '.paper-panel', '.paper-panel > p', '.form-group', '.closing h3', '.closing p'
+        ].join(',');
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function enter(el, delay, from, duration = 1100) {
+            el.classList.remove('pre-anim');
+            el.animate(
+                [{ opacity: 0, filter: 'blur(10px)', ...from }, { opacity: 1, filter: 'blur(0px)', translate: '0 0', scale: '1' }],
+                { duration, delay, easing: 'cubic-bezier(0.2,0.8,0.2,1)', fill: 'backwards' }
+            );
+        }
+
+        function prepareAnimations() {
+            if (reduceMotion) return;
+            document.querySelectorAll(HERO + ',' + REVEAL).forEach(el => el.classList.add('pre-anim'));
+        }
+
+        function playAnimations() {
+            if (reduceMotion) return;
+            // Hero: el texto aparece sobre la foto, línea por línea
+            document.querySelectorAll(HERO).forEach((el, i) => enter(el, 700 + i * 550, { translate: '0 45px', scale: '0.92' }, 1600));
+
+            const observer = new IntersectionObserver(entries => {
+                let order = 0;
+                entries.forEach(({ isIntersecting, target }) => {
+                    if (!isIntersecting) return;
+                    observer.unobserve(target);
+                    let from = { translate: '0 40px' };
+                    if (target.closest('.from-left') || target.matches('.itinerary-list > div')) from = { translate: '-60px 0' };
+                    else if (target.closest('.from-right')) from = { translate: '60px 0' };
+                    else if (target.matches('.polaroid, .map-container, .cd-box, .calendar-grid > div')) from = { scale: '0.6' };
+                    const step = target.matches('.calendar-grid > div') ? 25 : 130;
+                    enter(target, order++ * step, from);
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll(REVEAL).forEach(el => observer.observe(el));
+        }
+        prepareAnimations();
+
         // --- 2. WHATSAPP ---
         const telefonoWhatsApp = "529661096912";
 
         // --- 3. ANIMACIONES AL HACER SCROLL + CUENTA ATRÁS ---
         document.addEventListener("DOMContentLoaded", function () {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-            }, { threshold: 0.12 });
-            document.querySelectorAll('.fade-in, .from-left, .from-right, .zoom-in').forEach(el => observer.observe(el));
-
             const countDownDate = new Date("2027-01-23T16:30:00-06:00").getTime();
             let timer;
             function updateCountdown() {
@@ -658,37 +728,6 @@
             timer = setInterval(updateCountdown, 1000);
             updateCountdown();
         });
-
-        // --- 4. POLVO DORADO (brillos) ---
-        let sparklesOn = false;
-        function startSparkles() {
-            if (sparklesOn) return; sparklesOn = true;
-            const c = document.getElementById('sparkles'), ctx = c.getContext('2d');
-            let W, H;
-            const resize = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
-            resize(); addEventListener('resize', resize);
-            const N = innerWidth < 600 ? 28 : 55;
-            const ps = Array.from({ length: N }, () => ({
-                x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + 0.6,
-                vy: -(Math.random() * 0.35 + 0.1), vx: (Math.random() - 0.5) * 0.25,
-                t: Math.random() * Math.PI * 2, s: Math.random() * 0.03 + 0.012
-            }));
-            (function loop() {
-                ctx.clearRect(0, 0, W, H);
-                for (const p of ps) {
-                    p.x += p.vx; p.y += p.vy; p.t += p.s;
-                    if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
-                    const a = (Math.sin(p.t) + 1) / 2 * 0.8 + 0.1;
-                    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-                    g.addColorStop(0, `rgba(255,236,185,${a})`);
-                    g.addColorStop(0.4, `rgba(230,220,200,${a * 0.5})`);
-                    g.addColorStop(1, 'rgba(230,220,200,0)');
-                    ctx.fillStyle = g;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 7); ctx.fill();
-                }
-                requestAnimationFrame(loop);
-            })();
-        }
 
         // --- 5. RSVP ---
         function sendRSVP() {
